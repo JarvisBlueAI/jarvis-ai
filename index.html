@@ -1,208 +1,3 @@
- .dashboard{grid-template-columns:1fr}
- .center{order:-1}
- .reactor{width:165px;height:165px}
- .core{width:110px;height:110px}
-}
-  /* JARVIS CIRCULAR AI CORE */
-.jarvis-orb {
-  width: 250px;
-  height: 250px;
-  margin: 25px auto;
-  position: relative;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle, #063b70, #020813 70%);
-  box-shadow: 0 0 25px #008cff, inset 0 0 25px #008cff;
-}
-
-.jarvis-orb .ring {
-  position: absolute;
-  border: 2px solid #35caff;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #008cff;
-}
-
-.jarvis-orb .ring-one {
-  width: 95%;
-  height: 95%;
-  border-top-color: transparent;
-  animation: jarvisSpin 5s linear infinite;
-}
-
-.jarvis-orb .ring-two {
-  width: 75%;
-  height: 75%;
-  border-bottom-color: transparent;
-  animation: jarvisSpin 3s linear infinite reverse;
-}
-
-.jarvis-orb .ring-three {
-  width: 55%;
-  height: 55%;
-  border-left-color: transparent;
-  animation: jarvisSpin 7s linear infinite;
-}
-
-.jarvis-orb .orb-core {
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #35caff;
-  box-shadow: 0 0 25px #008cff, 0 0 60px #008cff;
-  animation: jarvisPulse 2s ease-in-out infinite;
-}
-
-@keyframes jarvisSpin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes jarvisPulse {
-  50% { transform: scale(1.2); opacity: 0.7; }
-  }
-</style>
-  
-</head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#008cff">
-<body>
-
-<header>JARVIS X</header>
-
-<div class="status" id="status">
-● SYSTEM ONLINE
-</div>
-<div class="jarvis-orb">
-  <div class="ring ring-one"></div>
-  <div class="ring ring-two"></div>
-  <div class="ring ring-three"></div>
-  <div class="orb-core"></div>
-</div>
-<div class="dashboard">
-
-<!-- LEFT PANEL -->
-<section>
-
-<div class="panel">
-<h3>SYSTEM STATUS</h3>
-<p>AI CORE : <span style="color:#36e9b7">ACTIVE</span></p>
-<p>VOICE : READY</p>
-<p>LANGUAGE : HINDI</p>
-<p>VERSION : 1.0</p>
-</div>
-
-<div class="panel">
-<h3>COMMAND MONITOR</h3>
-<div class="data">JX-01</div>
-<p class="small">PERSONAL AI SYSTEM</p>
-<p>CORE ACTIVITY</p>
-<div style="color:#28caff">▰ ▰ ▰ ▰ ▰ ▰ ▱ ▱</div>
-</div>
-
-<div class="panel">
-<h3>QUICK LAUNCH</h3>
-<button onclick="openSite('https://www.google.com')">Google</button>
-<button onclick="openSite('https://www.youtube.com')">YouTube</button>
-<button onclick="openSite('https://web.whatsapp.com')">WhatsApp Web</button>
-</div>
-
-</section>
-
-<!-- CENTER PANEL -->
-<section class="center">
-
-<div class="reactor">
-<div class="core">JARVIS</div>
-</div>
-
-<h3 id="coreStatus">CORE STANDBY</h3>
-
-<div class="panel">
-<h3>PERSONAL ASSISTANT</h3>
-<p id="reply">नमस्ते! मैं JARVIS X हूँ। आपकी सहायता के लिए तैयार हूँ।</p>
-<button class="mic" onclick="listen()">🎙</button>
-<p class="small">TAP TO SPEAK</p>
-</div>
-
-<div class="panel">
-<h3>COMMAND TERMINAL</h3>
-<input id="cmd" placeholder="अपना command लिखें...">
-<button onclick="runCommand()">EXECUTE COMMAND</button>
-</div>
-
-</section>
-
-<!-- RIGHT PANEL -->
-<section>
-
-<div class="panel">
-<h3>COMMAND CENTER</h3>
-<button onclick="command('youtube')">▶ OPEN YOUTUBE</button>
-<button onclick="command('google')">◎ OPEN GOOGLE</button>
-<button onclick="command('whatsapp')">✉ OPEN WHATSAPP</button>
-<button onclick="command('hello')">✦ GREET JARVIS</button>
-</div>
-
-<div class="panel">
-<h3>STUDY MODE</h3>
-<button onclick="study('maths')">MATHS TUTOR</button>
-<button onclick="study('science')">SCIENCE TUTOR</button>
-<button onclick="study('quiz')">START QUIZ</button>
-<button onclick="study('english')">ENGLISH PRACTICE</button>
-</div>
-
-<div class="panel">
-<h3>APP LAUNCHER</h3>
-<div class="apps">
-<button onclick="openSite('https://www.google.com')">Google</button>
-<button onclick="openSite('https://www.youtube.com')">YouTube</button>
-<button onclick="openSite('https://web.whatsapp.com')">WhatsApp</button>
-</div>
-</div>
-
-</section>
-</div>
-
-<footer>
-JARVIS X • PERSONAL COMMAND CENTER • V1.0
-</footer>
-
-<script>
-
-function speak(text){
- document.getElementById("reply").innerText=text;
-
- if("speechSynthesis" in window){
-  let voice=new SpeechSynthesisUtterance(text);
-  voice.lang="hi-IN";
-  speechSynthesis.cancel();
-  speechSynthesis.speak(voice);
- }
-}
-
-function openSite(url){
- window.open(url,"_blank");
-}
-
-function command(value){
-
- let c=value.toLowerCase().trim();
-
- document.getElementById("coreStatus").innerText="PROCESSING...";
-
- if(c.includes("youtube")){
-  speak("YouTube खोल रहा हूँ");
-  setTimeout(()=>openSite("https://www.youtube.com"),700);
- }
- else if(c.includes("google")){
-  speak("Google खोल रहा हूँ");
-  setTimeout(()=>openSite("https://www.google.com"),700);
- }
- else if(c.includes("whatsapp")){
-  speak("WhatsApp Web खोल रहा हूँ");
-  setTimeout(()=>openSite("https://web.whatsapp.com"),700);
- }
  else if(c.includes("hello") || c.includes("namaste")){
   speak("नमस्ते! मैं JARVIS X हूँ।");
  }
@@ -281,4 +76,84 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
+
+ else if(c.includes("hello") || c.includes("namaste")){
+  speak("नमस्ते! मैं JARVIS X हूँ।");
+ }
+ else{
+  speak("माफ कीजिए, यह command अभी उपलब्ध नहीं है।");
+ }
+
+ document.getElementById("coreStatus").innerText="CORE STANDBY";
+}
+
+function runCommand(){
+ let value=document.getElementById("cmd").value;
+ if(value.trim()) command(value);
+}
+
+function listen(){
+
+ const SR=window.SpeechRecognition ||
+          window.webkitSpeechRecognition;
+
+ if(!SR){
+  speak("इस browser में voice recognition उपलब्ध नहीं है।");
+  return;
+ }
+
+ let recognition=new SR();
+ recognition.lang="hi-IN";
+
+ recognition.onstart=()=>{
+  document.getElementById("status").innerText="● LISTENING...";
+  document.getElementById("coreStatus").innerText="VOICE ACTIVE";
+ };
+
+ recognition.onresult=(event)=>{
+  let text=event.results[0][0].transcript;
+  document.getElementById("cmd").value=text;
+  command(text);
+ };
+
+ recognition.onerror=()=>{
+  speak("कृपया दोबारा कोशिश करें।");
+ };
+
+ recognition.onend=()=>{
+  document.getElementById("status").innerText="● SYSTEM ONLINE";
+ };
+
+ recognition.start();
+}
+
+function study(subject){
+
+ if(subject==="maths"){
+  speak("Maths Tutor में आपका स्वागत है। आप कौन सा chapter पढ़ना चाहते हैं?");
+ }
+ else if(subject==="science"){
+  speak("Science Tutor तैयार है। अपना सवाल पूछिए।");
+ }
+ else if(subject==="quiz"){
+  speak("आपका quiz शुरू करने के लिए तैयार हूँ।");
+ }
+ else if(subject==="english"){
+  speak("English practice शुरू करते हैं।");
+ }
+}
+
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("JARVIS Service Worker Ready"))
+      .catch(error => console.log("Service Worker Error:", error));
+  });
+}
+</script>
+</body>
+</html>
+
 
